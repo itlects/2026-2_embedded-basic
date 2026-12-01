@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스마트팜 데이터 관제</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#edf3ef;color:#16392a;margin:24px}
+main{max-width:880px;margin:auto}.card{background:white;padding:18px;margin:12px 0;border-radius:12px}
+button{padding:12px 16px;margin:4px;background:#176b4b;color:white;border:0;border-radius:7px}
+table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:center}
+</style></head>
+<body><main>
+<h1>스마트팜 데이터 관제</h1>
+<section class="card"><h2>장치 제어</h2>
+<p>요청 LED: {{ 'ON' if state.led_desired else 'OFF' }} · 멜로디 요청 번호: {{ state.melody_seq }}</p>
+<p>최근 보고 LED: {{ ('ON' if rows[0].led_actual else 'OFF') if rows else '미수신' }} · 멜로디 완료 번호: {{ rows[0].melody_ack if rows else '미수신' }}</p>
+<form action="/control" method="post">
+<button name="action" value="on">LED ON</button><button name="action" value="off">LED OFF</button>
+<button name="action" value="melody">멜로디 재생</button>
+</form><p>장치가 다음 통신에서 명령을 반영합니다. <a href="/">새로고침</a></p></section>
+<section class="card"><h2>측정 기록 (최근 20건)</h2>
+<table><thead><tr><th>번호</th><th>서버 수신시간</th><th>온도 °C</th><th>습도 %</th><th>LED 실제</th><th>멜로디 완료</th></tr></thead>
+<tbody>{% for row in rows %}<tr><td>{{ row.id }}</td><td>{{ row.received_at }}</td><td>{{ row.temperature_c }}</td><td>{{ row.humidity_pct }}</td><td>{{ 'ON' if row.led_actual else 'OFF' }}</td><td>{{ row.melody_ack }}</td></tr>{% else %}<tr><td colspan="6">측정 데이터 대기 중</td></tr>{% endfor %}</tbody></table></section>
+</main></body></html>
