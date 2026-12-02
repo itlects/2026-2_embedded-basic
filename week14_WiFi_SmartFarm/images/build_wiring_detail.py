@@ -158,3 +158,21 @@ txt(740,247,"긴 다리 A (+)",26,BLUE,True);txt(970,247,"짧은 다리 K (−)"
 txt(1040,405,"GND 공통",27,GND,True)
 foot("USB 전원 분리 상태에서 연결. LED 다리를 서로 다른 브레드보드 연결 열에 꽂으세요.")
 save("00_basic_led.png")
+
+# Lecture mini controller: 3 LEDs and 3 buttons, no smart-farm role labels.
+start("B","미니 제어기 · LED 3개 + 버튼 3개","LED는 각각 330Ω · 버튼은 INPUT_PULLUP · 부저는 별도 그림 참조",1120)
+board(65,190,345,946)
+for i,(a,b) in enumerate(zip([14,13,4],[11,12,13])):
+    y=320+i*104
+    pin(y,a,b);line([(325,y),(470,y)])
+    d.rounded_rectangle((470,y-19,650,y+19),radius=7,fill="#f9dfaa",outline="#986227",width=3)
+    txt(560,y,"330Ω",25,INK,True,"mm");line([(650,y),(760,y)])
+    d.polygon([(760,y-25),(760,y+25),(810,y)],fill="#37a961",outline=INK);line([(810,y-28),(810,y+28)],GND,5)
+    line([(810,y),(1360,y)],GND);dot(1360,y);txt(850,y-45,f"LED{i+1} · A+ → K−",28,INK,True)
+for i,(a,b) in enumerate(zip([32,33,25],[15,16,17])):
+    y=650+i*104
+    pin(y,a,b);line([(325,y),(680,y)],ORANGE);dot(680,y);dot(850,y);line([(680,y),(830,y-42)],GND,5)
+    line([(850,y),(1360,y)],GND);dot(1360,y);txt(880,y-45,f"BTN{i+1} · LED{i+1} 반전",28,INK,True)
+line([(1360,290),(1360,930),(325,930)],GND);dot(325,930,"white");txt(105,913,"GND",28,"white",True);txt(1380,340,"GND",25,GND,True)
+foot("부저는 GPIO27(V3/V4) 또는 GPIO8(S3). USB 분리 후 결선하고 부품 정격을 확인하세요.")
+save("00_mini_led_button.png")
