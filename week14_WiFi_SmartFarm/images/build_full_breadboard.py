@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 from PIL import Image, ImageDraw, ImageFont
 
 P=Path(__file__).resolve().parent
@@ -67,8 +68,9 @@ t(2055,350,'VCC 5V  ·  GND  ·  SDA  ·  SCL',20,INK,True,'mt')
 wire([(1735,266),(1760,266)],VIOLET,6);wire([(1735,292),(1760,292)],GREEN,6)
 
 # Named board jumpers for top peripherals. Same label at other endpoint.
-for k,s,lab,c,side in [('L','3V3','3V3',RED,'left'),('L','34','AO34',BLUE,'left'),('L','35','DO35',TEAL,'left'),('R','19','DATA19',GREEN,'right'),('R','21','SDA21',BLUE,'right'),('R','22','SCL22',VIOLET,'right'),('R','GND','GND',BLACK,'right'),('R','23','RELAY23',VIOLET,'right'),('L','27','BUZZ27',ORANGE,'left')]:
-    x,y=pin(k,s);flag(x,y,lab,c,side)
+if not os.environ.get('FULL_PIN_DRAWING'):
+    for k,s,lab,c,side in [('L','3V3','3V3',RED,'left'),('L','34','AO34',BLUE,'left'),('L','35','DO35',TEAL,'left'),('R','19','DATA19',GREEN,'right'),('R','21','SDA21',BLUE,'right'),('R','22','SCL22',VIOLET,'right'),('R','GND','GND',BLACK,'right'),('R','23','RELAY23',VIOLET,'right'),('L','27','BUZZ27',ORANGE,'left')]:
+        x,y=pin(k,s);flag(x,y,lab,c,side)
 
 # Breadboard, 48 columns, 5-hole strips each side of center trench.
 bx,by=650,420; pitch=34; cols=48; x0=706
@@ -86,7 +88,7 @@ line([(680,429),(2325,429)],BLACK,3);line([(680,808),(2325,808)],BLACK,3)
 t(651,439,'−',23,BLACK,True,'mm');t(651,798,'−',23,BLACK,True,'mm')
 d.rectangle((674,617,2327,632),fill='#dfd7c8');t(2335,625,'홈',16,GRAY,True,'rm')
 wire([(2320,441),(2340,441),(2340,797),(2320,797)],BLACK,5)
-flag(706,797,'GND',BLACK,'left')
+if not os.environ.get('FULL_PIN_DRAWING'): flag(706,797,'GND',BLACK,'left')
 
 # LED pair lies in upper half; resistor spans trench and connects lower signal strip.
 signals=[]
@@ -140,4 +142,4 @@ d.polygon([(1530,1399),(1530,1431),(1460,1415)],fill='#697c88',outline=BLACK);li
 t(1480,1472,'보호 다이오드: 띠는 +',19,INK,True,'mt');t(1780,1413,'NC 미연결 · 펌프 전원 별도',21,RED,True);t(1780,1450,'릴레이 실제 핀 순서 확인',20,GRAY)
 t(1780,1483,'USB / UNO 5V로 펌프 구동 금지',19,RED,True)
 t(53,1560,'※ 5V LCD는 레벨 시프터 사용. 표시된 단자표와 실제 모듈 인쇄를 대조하고, 전원 투입 전 교수자 점검을 받으세요.',22,GRAY)
-im.quantize(colors=256).save(P/'detail'/'08_smartfarm_full_breadboard.png',optimize=True)
+if not os.environ.get('FULL_PIN_DRAWING'): im.quantize(colors=256).save(P/'detail'/'08_smartfarm_full_breadboard.png',optimize=True)
